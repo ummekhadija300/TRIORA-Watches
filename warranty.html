@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIORA | Warranty & Care Guide</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .warranty-page {
+            min-height: 85vh;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #080808, #14110D, #080808);
+        }
+        .warranty-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .warranty-heading p {
+            color: #C6A15B;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .warranty-heading h2 {
+            color: #E6D2A3;
+            font-size: 38px;
+            letter-spacing: 3px;
+        }
+        .warranty-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+        }
+        .care-box, .reg-box {
+            background: #110E0A;
+            border: 1px solid #40331F;
+            padding: 35px;
+        }
+        .care-box h3, .reg-box h3 {
+            color: #E6D2A3;
+            font-size: 23px;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .care-list {
+            list-style: none;
+        }
+        .care-list li {
+            color: #BDB5A8;
+            line-height: 1.8;
+            margin-bottom: 16px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .care-list li::before {
+            content: "◆";
+            color: #C6A15B;
+            position: absolute;
+            left: 0;
+        }
+        .reg-box label {
+            display: block;
+            color: #E6D2A3;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .reg-box input, .reg-box select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            background: #080808;
+            color: #F5F1E8;
+            border: 1px solid #B89B65;
+            font-family: Georgia, serif;
+            outline: none;
+        }
+        .reg-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #E6D2A3, #C6A15B);
+            color: #080808;
+            border: none;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .warranty-grid { grid-template-columns: 1fr; }
+            .warranty-heading h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">TRIORA<span>.</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="track-order.html">Track Order</a>
+            <a href="warranty.html">Warranty</a>
+            <a href="faq.html">FAQs</a>
+        </nav>
+        <div class="header-icons">
+            <a href="contact.html">Support</a>
+        </div>
+    </header>
+
+    <section class="warranty-page">
+        <div class="warranty-heading">
+            <p>OFFICIAL 2-YEAR PROTECTION</p>
+            <h2>WARRANTY & WATCH CARE</h2>
+        </div>
+
+        <div class="warranty-grid">
+            <div class="care-box">
+                <h3>Care Instructions</h3>
+                <ul class="care-list">
+                    <li><strong>5 ATM Water Resistance:</strong> Safe for rain, splashes, and handwashing. Remove leather straps before swimming.</li>
+                    <li><strong>Avoid Perfumes:</strong> Spray fragrances directly on skin before wearing your watch to preserve the gold/silver finish.</li>
+                    <li><strong>Soft Cleaning:</strong> Wipe the dial and stainless steel strap gently with a dry microfiber cloth after use.</li>
+                    <li><strong>Proper Storage:</strong> Always store your watch inside your TRIORA velvet box when not in use.</li>
+                </ul>
+            </div>
+
+            <div class="reg-box">
+                <h3>Register Your Warranty</h3>
+                <form id="warrantyForm">
+                    <label for="wname">CUSTOMER NAME</label>
+                    <input type="text" id="wname" required placeholder="Full Name">
+
+                    <label for="wmodel">WATCH MODEL</label>
+                    <select id="wmodel">
+                        <option>Classic Gold</option>
+                        <option>Royal Silver</option>
+                        <option>Midnight Black</option>
+                        <option>Golden Grace</option>
+                        <option>Rose Elegance</option>
+                        <option>Diamond Classic</option>
+                    </select>
+
+                    <label for="worder">ORDER / CARD NUMBER</label>
+                    <input type="text" id="worder" required placeholder="e.g. TR-1024">
+
+                    <button type="submit" class="reg-btn">ACTIVATE 2-YEAR WARRANTY</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>TRIORA.</h2>
+        <p>Three Souls. One Timeless Vision.</p>
+        <p>© 2026 TRIORA Watches. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("warrantyForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const entry = {
+                name: document.getElementById("wname").value.trim(),
+                model: document.getElementById("wmodel").value,
+                order: document.getElementById("worder").value.trim(),
+                date: new Date().toLocaleDateString()
+            };
+            let list = JSON.parse(localStorage.getItem("trioraWarranties")) || [];
+            list.push(entry);
+            localStorage.setItem("trioraWarranties", JSON.stringify(list));
+            alert(`Warranty activated for ${entry.model} (${entry.order})!`);
+            this.reset();
+        });
+    </script>
+</body>
+
+</html>

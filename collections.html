@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIORA | All Collections</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .catalog-page {
+            min-height: 85vh;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #080808, #14110D, #080808);
+            text-align: center;
+        }
+        .catalog-page p.subtitle {
+            color: #C6A15B;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .catalog-page h2.main-title {
+            color: #E6D2A3;
+            font-size: 38px;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+        .filter-btn {
+            background: transparent;
+            color: #D8BD83;
+            border: 1px solid #B89B65;
+            padding: 11px 24px;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: #C6A15B;
+            color: #080808;
+            font-weight: bold;
+        }
+        .product-info h4 {
+            color: #F5F1E8;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">TRIORA<span>.</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="gift.html">Gift Studio</a>
+            <a href="wishlist.html">Wishlist ♡</a>
+            <a href="track-order.html">Track Order</a>
+        </nav>
+        <div class="header-icons">
+            <a href="index.html#products">Shop Home</a>
+        </div>
+    </header>
+
+    <section class="catalog-page">
+        <p class="subtitle">CURATED TIMEPIECES</p>
+        <h2 class="main-title">EXPLORE ALL COLLECTIONS</h2>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">ALL WATCHES</button>
+            <button class="filter-btn" data-filter="men">MEN'S EDITION</button>
+            <button class="filter-btn" data-filter="women">WOMEN'S EDITION</button>
+            <button class="filter-btn" data-filter="under15">UNDER RS. 15,000</button>
+        </div>
+
+        <div class="product-container" id="catalog-grid"></div>
+    </section>
+
+    <footer>
+        <h2>TRIORA.</h2>
+        <p>Three Souls. One Timeless Vision.</p>
+        <p>© 2026 TRIORA Watches. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const allWatches = [
+            { name: "Classic Gold", category: "men", price: 12500, desc: "Elegant Men's Watch", img: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600" },
+            { name: "Royal Silver", category: "men", price: 15000, desc: "Premium Men's Watch", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600" },
+            { name: "Midnight Black", category: "men", price: 18500, desc: "Modern Men's Watch", img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600" },
+            { name: "Golden Grace", category: "women", price: 11500, desc: "Elegant Women's Watch", img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600" },
+            { name: "Rose Elegance", category: "women", price: 14500, desc: "Luxury Women's Watch", img: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=600" },
+            { name: "Diamond Classic", category: "women", price: 16000, desc: "Classic Women's Watch", img: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600" }
+        ];
+
+        const grid = document.getElementById("catalog-grid");
+
+        function renderCatalog(filter) {
+            grid.innerHTML = "";
+            const filtered = allWatches.filter(w => {
+                if (filter === "all") return true;
+                if (filter === "under15") return w.price < 15000;
+                return w.category === filter;
+            });
+
+            filtered.forEach(w => {
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${w.img}" alt="${w.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3>${w.name}</h3>
+                        <p>${w.desc}</p>
+                        <h4>Rs. ${w.price.toLocaleString("en-PK")}</h4>
+                        <a href="product.html?name=${encodeURIComponent(w.name)}" class="details-btn">VIEW DETAILS</a>
+                        <button class="add-cart" data-name="${w.name}" data-price="${w.price}">ADD TO CART</button>
+                    </div>
+                `;
+                card.querySelector(".add-cart").addEventListener("click", function () {
+                    let cart = JSON.parse(localStorage.getItem("trioraCart")) || [];
+                    const existing = cart.find(i => i.name === w.name);
+                    if (existing) existing.quantity++;
+                    else cart.push({ name: w.name, price: w.price, quantity: 1 });
+                    localStorage.setItem("trioraCart", JSON.stringify(cart));
+                    alert(`${w.name} added to your cart!`);
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderCatalog(btn.dataset.filter);
+            });
+        });
+
+        renderCatalog("all");
+    </script>
+</body>
+
+</html>

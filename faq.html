@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIORA | FAQs & Policies</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .faq-page {
+            min-height: 85vh;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #080808, #14110D, #080808);
+        }
+
+        .faq-page .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .faq-page .section-heading p {
+            color: #C6A15B;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .faq-page .section-heading h2 {
+            color: #E6D2A3;
+            font-size: 38px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .faq-page .section-heading span {
+            color: #BDB5A8;
+            font-size: 15px;
+        }
+
+        .faq-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+
+        .faq-tab {
+            background: transparent;
+            color: #D8BD83;
+            border: 1px solid #B89B65;
+            padding: 11px 22px;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq-tab.active,
+        .faq-tab:hover {
+            background: #C6A15B;
+            color: #080808;
+            font-weight: bold;
+        }
+
+        .faq-container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: linear-gradient(145deg, #19140D, #0D0B08);
+            border: 1px solid #40331F;
+            margin-bottom: 18px;
+            transition: 0.3s;
+        }
+
+        .faq-item.open {
+            border-color: #C6A15B;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 22px 25px;
+            color: #E6D2A3;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-icon {
+            color: #C6A15B;
+            font-size: 24px;
+            transition: 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            padding: 0 25px;
+            color: #BDB5A8;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 220px;
+            padding-bottom: 22px;
+        }
+
+        .faq-support-box {
+            max-width: 850px;
+            margin: 55px auto 0;
+            padding: 35px;
+            text-align: center;
+            background: #14110D;
+            border: 1px solid #B89B65;
+        }
+
+        .faq-support-box h3 {
+            color: #E6D2A3;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .faq-support-box p {
+            color: #BDB5A8;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .whatsapp-support-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #E6D2A3, #C6A15B);
+            color: #080808;
+            padding: 14px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .whatsapp-support-btn:hover {
+            background: #F5E6C5;
+        }
+
+        @media (max-width: 768px) {
+            .faq-page .section-heading h2 {
+                font-size: 28px;
+            }
+            .faq-question {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">TRIORA<span>.</span></div>
+
+        <nav>
+            <a href="index.html" target="_blank">Home</a>
+            <a href="product.html?name=Classic%20Gold" target="_blank">Featured Watch</a>
+            <a href="gift.html" target="_blank">Gift Studio</a>
+            <a href="wishlist.html" target="_blank">Wishlist ♡</a>
+            <a href="faq.html" target="_blank">FAQs</a>
+        </nav>
+
+        <div class="header-icons">
+            <a href="index.html#products">Shop Now</a>
+        </div>
+    </header>
+
+    <section class="faq-page">
+        <div class="section-heading">
+            <p>CLIENT CONCIERGE</p>
+            <h2>FREQUENTLY ASKED QUESTIONS</h2>
+            <span>Everything you need to know about TRIORA watches, shipping, and warranty.</span>
+        </div>
+
+        <div class="faq-tabs">
+            <button class="faq-tab active" data-category="all">ALL QUESTIONS</button>
+            <button class="faq-tab" data-category="shipping">ORDERS & DELIVERY</button>
+            <button class="faq-tab" data-category="warranty">WARRANTY & CARE</button>
+            <button class="faq-tab" data-category="gifting">GIFTING & RETURNS</button>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item open" data-category="shipping">
+                <button class="faq-question">
+                    <span>Do you offer Cash on Delivery (COD) across Pakistan?</span>
+                    <span class="faq-icon">−</span>
+                </button>
+                <div class="faq-answer">
+                    Yes, TRIORA offers nationwide Cash on Delivery across all major cities in Pakistan. Standard delivery takes 2–4 working days, and you can inspect the outer parcel seal upon arrival.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="warranty">
+                <button class="faq-question">
+                    <span>What warranty comes with a TRIORA watch?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Every TRIORA timepiece includes an official 2-year international movement warranty and a 1-year battery replacement guarantee, accompanied by a stamped TRIORA warranty card inside the box.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="warranty">
+                <button class="faq-question">
+                    <span>Are TRIORA watches water-resistant?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    All TRIORA watches are rated up to 5 ATM water resistance, making them safe against everyday splashes, rain, and handwashing. However, we recommend removing leather-strap models before swimming or showering.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="gifting">
+                <button class="faq-question">
+                    <span>How long does custom back-case engraving take?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Precision laser engraving from our Gift Studio adds only 1 extra business day to dispatch. Please note that personalized engraved watches are eligible for warranty service but cannot be returned for a refund.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="gifting">
+                <button class="faq-question">
+                    <span>What is your 7-day exchange policy?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    If you wish to exchange an unworn watch (with protective stickers intact and original packaging), simply contact our concierge within 7 days of delivery and we will arrange an easy exchange.
+                </div>
+            </div>
+
+            <div class="faq-item" data-category="shipping">
+                <button class="faq-question">
+                    <span>How do I confirm my order after checkout?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    Once you click "Place Order" in the cart, your order summary is sent directly to our official WhatsApp concierge, where our team confirms your address and shares your tracking ID.
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-support-box">
+            <h3>STILL HAVE A QUESTION?</h3>
+            <p>Our watch specialists are available on WhatsApp to help you choose the right timepiece.</p>
+            <a href="https://wa.me/923365122800?text=Hello%20TRIORA%20Team!%20I%20have%20a%20question%20about%20your%20watches." target="_blank" class="whatsapp-support-btn">
+                CHAT WITH CONCIERGE ON WHATSAPP
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <h2>TRIORA.</h2>
+        <p>Three Souls. One Timeless Vision.</p>
+        <p>© 2026 TRIORA Watches. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+            const btn = item.querySelector(".faq-question");
+            const icon = item.querySelector(".faq-icon");
+
+            btn.addEventListener("click", () => {
+                const isOpen = item.classList.contains("open");
+
+                faqItems.forEach(i => {
+                    i.classList.remove("open");
+                    i.querySelector(".faq-icon").textContent = "+";
+                });
+
+                if (!isOpen) {
+                    item.classList.add("open");
+                    icon.textContent = "−";
+                }
+            });
+        });
+
+        const tabs = document.querySelectorAll(".faq-tab");
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                tabs.forEach(t => t.classList.remove("active"));
+                tab.classList.add("active");
+
+                const category = tab.dataset.category;
+
+                faqItems.forEach(item => {
+                    if (category === "all" || item.dataset.category === category) {
+                        item.style.display = "block";
+                    } else {
+                        item.style.display = "none";
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

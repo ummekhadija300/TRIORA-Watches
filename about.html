@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIORA | Our Story & Heritage</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-hero {
+            padding: 90px 8% 70px;
+            text-align: center;
+            background: radial-gradient(circle at center, #231b11 0%, #080808 70%);
+            border-bottom: 1px solid #3B3020;
+        }
+        .about-hero p {
+            color: #C6A15B;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+        .about-hero h1 {
+            color: #E6D2A3;
+            font-size: 46px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+        .about-hero span {
+            display: block;
+            max-width: 720px;
+            margin: 0 auto;
+            color: #BDB5A8;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+        .pillars-section {
+            padding: 80px 8%;
+            background: #0B0A08;
+        }
+        .pillars-grid {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .pillar-card {
+            background: linear-gradient(145deg, #19140D, #0D0B08);
+            border: 1px solid #40331F;
+            padding: 38px 28px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .pillar-card:hover {
+            border-color: #C6A15B;
+            transform: translateY(-6px);
+        }
+        .pillar-num {
+            color: #C6A15B;
+            font-size: 14px;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+        .pillar-card h3 {
+            color: #E6D2A3;
+            font-size: 22px;
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+        .pillar-card p {
+            color: #BDB5A8;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        .stats-bar {
+            padding: 65px 8%;
+            background: #14110D;
+            border-top: 1px solid #3B3020;
+            border-bottom: 1px solid #3B3020;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+        .stat-box h2 {
+            color: #E6D2A3;
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+        .stat-box p {
+            color: #C6A15B;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 32px; }
+            .pillars-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">TRIORA<span>.</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="gift.html">Gift Studio</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-icons">
+            <a href="index.html#products">Shop Now</a>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <p>THREE SOULS. ONE TIMELESS VISION.</p>
+        <h1>THE ART OF TRIORA</h1>
+        <span>
+            Born from a shared passion for horology and minimalist luxury, TRIORA was founded to craft
+            timepieces that do more than tell time—they capture presence, ambition, and quiet confidence.
+            Every dial, strap, and bevel is thoughtfully curated for everyday elegance across Pakistan.
+        </span>
+    </section>
+
+    <section class="pillars-section">
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-num">01 • SOUL</div>
+                <h3>TIMELESS DESIGN</h3>
+                <p>Inspired by classic European watchmaking yet tailored for modern wardrobes, every TRIORA silhouette balances refinement and bold simplicity.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-num">02 • SOUL</div>
+                <h3>PRECISION CRAFT</h3>
+                <p>Each watch features durable stainless steel casing, scratch-resistant glass, and 5 ATM water resistance tested for daily reliability.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-num">03 • SOUL</div>
+                <h3>PERSONAL LUXURY</h3>
+                <p>From complimentary back-case engraving in our Gift Studio to signature velvet packaging, every unboxing feels truly personal.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="stat-box">
+            <h2>2 Years</h2>
+            <p>Movement Warranty</p>
+        </div>
+        <div class="stat-box">
+            <h2>5 ATM</h2>
+            <p>Water Resistance</p>
+        </div>
+        <div class="stat-box">
+            <h2>2–4 Days</h2>
+            <p>Nationwide Delivery</p>
+        </div>
+        <div class="stat-box">
+            <h2>100%</h2>
+            <p>Verified Quality</p>
+        </div>
+    </section>
+
+    <footer>
+        <h2>TRIORA.</h2>
+        <p>Three Souls. One Timeless Vision.</p>
+        <p>© 2026 TRIORA Watches. All Rights Reserved.</p>
+    </footer>
+</body>
+
+</html>

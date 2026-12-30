@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIORA | Contact Concierge</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .contact-page {
+            min-height: 85vh;
+            padding: 80px 8%;
+            background: linear-gradient(135deg, #080808, #14110D, #080808);
+        }
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .contact-heading p {
+            color: #C6A15B;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .contact-heading h2 {
+            color: #E6D2A3;
+            font-size: 38px;
+            letter-spacing: 3px;
+        }
+        .contact-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+        .contact-info-box,
+        .contact-form-box {
+            background: #110E0A;
+            border: 1px solid #40331F;
+            padding: 35px;
+        }
+        .info-item {
+            margin-bottom: 28px;
+            border-bottom: 1px solid #2A2116;
+            padding-bottom: 18px;
+        }
+        .info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .info-item h4 {
+            color: #C6A15B;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .info-item p {
+            color: #F5F1E8;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        .contact-form-box label {
+            display: block;
+            color: #E6D2A3;
+            font-size: 13px;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+        .contact-form-box input,
+        .contact-form-box textarea {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 20px;
+            background: #080808;
+            color: #F5F1E8;
+            border: 1px solid #B89B65;
+            font-family: Georgia, serif;
+            outline: none;
+        }
+        .contact-form-box textarea {
+            height: 120px;
+            resize: none;
+        }
+        .contact-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #E6D2A3, #C6A15B);
+            color: #080808;
+            border: none;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        .contact-submit:hover {
+            background: #F5E6C5;
+        }
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .contact-heading h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">TRIORA<span>.</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="gift.html">Gift Studio</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-icons">
+            <a href="faq.html">FAQs</a>
+        </div>
+    </header>
+
+    <section class="contact-page">
+        <div class="contact-heading">
+            <p>PERSONALIZED ASSISTANCE</p>
+            <h2>CONTACT CONCIERGE</h2>
+        </div>
+
+        <div class="contact-grid">
+            <div class="contact-info-box">
+                <div class="info-item">
+                    <h4>WHATSAPP CONCIERGE</h4>
+                    <p>+92 336 5122800<br>Mon – Sat: 10:00 AM – 9:00 PM PKT</p>
+                </div>
+                <div class="info-item">
+                    <h4>OFFICIAL EMAIL</h4>
+                    <p>concierge@triorawatches.pk</p>
+                </div>
+                <div class="info-item">
+                    <h4>FLAGSHIP SHOWROOM</h4>
+                    <p>Gulberg III, Main Boulevard<br>Lahore, Pakistan</p>
+                </div>
+                <div class="info-item">
+                    <h4>DELIVERY COVERAGE</h4>
+                    <p>Cash on Delivery available nationwide in 2–4 working days.</p>
+                </div>
+            </div>
+
+            <div class="contact-form-box">
+                <form id="contactForm">
+                    <label for="cname">FULL NAME</label>
+                    <input type="text" id="cname" required placeholder="Enter your name">
+
+                    <label for="cphone">PHONE NUMBER</label>
+                    <input type="tel" id="cphone" required placeholder="03XX-XXXXXXX">
+
+                    <label for="cmsg">MESSAGE / INQUIRY</label>
+                    <textarea id="cmsg" required placeholder="How can our watch specialists assist you?"></textarea>
+
+                    <button type="submit" class="contact-submit">SEND VIA WHATSAPP</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>TRIORA.</h2>
+        <p>Three Souls. One Timeless Vision.</p>
+        <p>© 2026 TRIORA Watches. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("cname").value.trim();
+            const phone = document.getElementById("cphone").value.trim();
+            const msg = document.getElementById("cmsg").value.trim();
+
+            const text = `TRIORA INQUIRY\nName: ${name}\nPhone: ${phone}\nMessage: ${msg}`;
+            window.open(`https://wa.me/923365122800?text=${encodeURIComponent(text)}`, "_blank");
+        });
+    </script>
+</body>
+
+</html>

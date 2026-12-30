@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIORA | Track Your Order</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .track-page {
+            min-height: 85vh;
+            padding: 85px 8%;
+            background: radial-gradient(circle at top, #21190F 0%, #080808 65%);
+            text-align: center;
+        }
+        .track-page p.sub {
+            color: #C6A15B;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+        .track-page h2 {
+            color: #E6D2A3;
+            font-size: 38px;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+        .track-box {
+            max-width: 650px;
+            margin: 35px auto 0;
+            background: #110E0A;
+            border: 1px solid #B89B65;
+            padding: 35px;
+        }
+        .track-input-row {
+            display: flex;
+            gap: 12px;
+        }
+        .track-input-row input {
+            flex: 1;
+            padding: 14px 16px;
+            background: #080808;
+            border: 1px solid #B89B65;
+            color: #F5F1E8;
+            font-family: Georgia, serif;
+            outline: none;
+        }
+        .track-input-row button {
+            padding: 14px 26px;
+            background: linear-gradient(135deg, #E6D2A3, #C6A15B);
+            color: #080808;
+            border: none;
+            font-family: Georgia, serif;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+        .status-result {
+            display: none;
+            margin-top: 35px;
+            text-align: left;
+            border-top: 1px solid #3B3020;
+            padding-top: 25px;
+        }
+        .status-result h3 {
+            color: #E6D2A3;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .timeline-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            color: #BDB5A8;
+            font-size: 15px;
+        }
+        .step-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #3B3020;
+            border: 1px solid #C6A15B;
+            flex-shrink: 0;
+        }
+        .timeline-step.done {
+            color: #E6D2A3;
+        }
+        .timeline-step.done .step-dot {
+            background: #C6A15B;
+        }
+        @media (max-width: 600px) {
+            .track-input-row { flex-direction: column; }
+            .track-page h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">TRIORA<span>.</span></div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="collections.html">Collections</a>
+            <a href="track-order.html">Track Order</a>
+            <a href="warranty.html">Warranty</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-icons">
+            <a href="faq.html">FAQs</a>
+        </div>
+    </header>
+
+    <section class="track-page">
+        <p class="sub">REAL-TIME DISPATCH STATUS</p>
+        <h2>TRACK YOUR ORDER</h2>
+        <p style="color:#BDB5A8;">Enter your TRIORA Order ID (e.g., TR-1024) to check delivery progress.</p>
+
+        <div class="track-box">
+            <div class="track-input-row">
+                <input type="text" id="orderIdInput" placeholder="Enter Order ID (e.g. TR-1024)">
+                <button id="trackBtn">TRACK</button>
+            </div>
+
+            <div class="status-result" id="statusResult">
+                <h3 id="displayOrderId">Order #TR-1024</h3>
+                <div class="timeline-step done"><span class="step-dot"></span> Order Placed & Verified</div>
+                <div class="timeline-step done"><span class="step-dot"></span> Quality Check & Gift Box Packaging</div>
+                <div class="timeline-step done"><span class="step-dot"></span> Dispatched via Express Courier</div>
+                <div class="timeline-step"><span class="step-dot"></span> Out for Delivery (ETA: 1–2 Working Days)</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>TRIORA.</h2>
+        <p>Three Souls. One Timeless Vision.</p>
+        <p>© 2026 TRIORA Watches. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("trackBtn").addEventListener("click", function () {
+            const id = document.getElementById("orderIdInput").value.trim();
+            if (!id) {
+                alert("Please enter your Order ID first.");
+                return;
+            }
+            document.getElementById("displayOrderId").textContent = "Order #" + id.toUpperCase();
+            document.getElementById("statusResult").style.display = "block";
+        });
+    </script>
+</body>
+
+</html>
